@@ -17,8 +17,14 @@ The [BiDiB state](https://github.com/uniba-swt/libbidib/blob/master/src/state/bi
 
 # Accessing the State Object
 
-The BiDiB state is retrieved by calling [`bidib_get_state(void)`](https://github.com/uniba-swt/libbidib/blob/master/src/highlevel/bidib_highlevel_getter.c#L169) from [src/highlevel/bidib_highlevel_getter.c](https://github.com/uniba-swt/libbidib/blob/master/src/highlevel/bidib_highlevel_getter.c#L169), which returns a [`t_bidib_track_state`](https://github.com/uniba-swt/libbidib/blob/master/include/definitions/bidib_definitions_custom.h#L376) data structure.
+The state of specific track elements can be retrieved by calling one of the `bidib_get_..._state(...)` functions and providing the name of the track element (defined in the Yaml configuration files), e.g.:
+* [bidib_get_point_state(const char *point)](https://github.com/uniba-swt/libbidib/blob/master/src/highlevel/bidib_highlevel_getter.c#L713)
+* [bidib_get_signal_state(const char *signal)](https://github.com/uniba-swt/libbidib/blob/master/src/highlevel/bidib_highlevel_getter.c#L759)
+* [bidib_get_peripheral_state(const char *peripheral)](https://github.com/uniba-swt/libbidib/blob/master/src/highlevel/bidib_highlevel_getter.c#L803)
+* [bidib_get_segment_state(const char *segment)](https://github.com/uniba-swt/libbidib/blob/master/src/highlevel/bidib_highlevel_getter.c#L829)
+These functions iterate over the state object until it finds the name of the provided track element. The index of the track element in the state object can be retrieved, so that its state can be accessed directly in constant time.
 
+The entire BiDiB state is retrieved by calling [`bidib_get_state(void)`](https://github.com/uniba-swt/libbidib/blob/master/src/highlevel/bidib_highlevel_getter.c#L169) from [src/highlevel/bidib_highlevel_getter.c](https://github.com/uniba-swt/libbidib/blob/master/src/highlevel/bidib_highlevel_getter.c#L169), which returns a [`t_bidib_track_state`](https://github.com/uniba-swt/libbidib/blob/master/include/definitions/bidib_definitions_custom.h#L376) data structure. The index of a track element in the state object can be retrieved with one of the following functions:
 * [`bidib_get_point_state_index(const char *point)`](https://github.com/uniba-swt/libbidib/blob/master/src/highlevel/bidib_highlevel_getter.c#L677)
 * [`bidib_get_signal_state_index(const char *signal)`](https://github.com/uniba-swt/libbidib/blob/master/src/highlevel/bidib_highlevel_getter.c#L689)
 * [`bidib_get_segment_state_index(const char *segment)`](https://github.com/uniba-swt/libbidib/blob/master/src/highlevel/bidib_highlevel_getter.c#L701)
