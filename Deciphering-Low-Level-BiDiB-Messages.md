@@ -1,9 +1,8 @@
 1. For a given BiDiB message, check its message type. 
-  * The general structure of a BiDiB message is described in the [BiDiB protocol description](http://bidib.org/protokoll/bidib_general_e.html).
-  * Once you have identified the byte for the message type, check [bidib_messages.h](https://github.com/uniba-swt/libbidib/blob/master/include/definitions/bidib_messages.h) for its encoded name.
-
+   * The general structure of a BiDiB message is described in the [BiDiB protocol description](http://bidib.org/protokoll/bidib_general_e.html).
+   * Once you have identified the byte for the message type, check [bidib_messages.h](https://github.com/uniba-swt/libbidib/blob/master/include/definitions/bidib_messages.h) for its encoded name.
 2. Each message type has a particular message encoding.
-  * The message encoding is described in the [BiDiB protocol description](http://bidib.org/protokoll/bidib_general_e.html#T4).
+   * The message encoding is described in the [BiDiB protocol description](http://bidib.org/protokoll/bidib_general_e.html#T4).
 
 
 # Example 1
