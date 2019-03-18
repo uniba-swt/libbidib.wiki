@@ -1,6 +1,6 @@
 [BiDiB State Object](bidib-state-object)
 
-[BiDiB Occupancy Detection of Analog Items](bidib-occupancy-detection-of-analog-items)
+[BiDiB Track Occupancy Detection](bidib-track-occupancy-detection)
 
 [Deciphering Low-Level BiDiB Messages](deciphering-low-level-bidib-messages)
 
