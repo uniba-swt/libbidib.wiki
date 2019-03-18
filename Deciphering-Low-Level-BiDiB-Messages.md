@@ -14,7 +14,7 @@ A servo is connected to address `0x0a` of a OneControl board (address `0x01`) an
 
 We can break the message down:
 * MSG_LENGTH: 0x09 (9 bytes long, excluding this MSG_LENGTH byte)
-* MSG_ADDR: 0x01 0x00 (OneControl board; last byte of MSG_ADDR is always 0x00)
+* MSG_ADDR: 0x01 0x00 (OneControl board; last byte of MSG_ADDR is always `0x00`)
 * MSG_NUM: 0x0f (monotonically increasing message index to check for lost messages)
 * MSG_TYPE: 0xb8 ([MSG_ACCESSORY_STATE](https://github.com/uniba-swt/libbidib/blob/master/include/definitions/bidib_messages.h#L317))
 * DATA: 0x0a 0x01 0x02 0x80 0x06 (to be decoded)
@@ -41,6 +41,6 @@ We can break this message down:
 * DATA: 0x06 0x02 0x00 0x01 0x80 (to be decoded)
 
 The data can be decoded by looking at [Occupancy Detection (4.7.7. Uplink: Messages for bidi detectors)](http://bidib.org/protokoll/bidib_occ_e.html#T477):
-MNUM: 0x06 (track segment with address 0x06)
-ADDR_L ADDR_H: 0x02 0x00 (address of first train is `0x02`; left side towards detector)
-ADDR_L ADDR_H: 0x01 0x80 (address of second train is `0x01`; right side towards detector)
+* MNUM: 0x06 (track segment with address `0x06`)
+* ADDR_L ADDR_H: 0x02 0x00 (address of first train is `0x02`; left side towards detector)
+* ADDR_L ADDR_H: 0x01 0x80 (address of second train is `0x01`; right side towards detector)
