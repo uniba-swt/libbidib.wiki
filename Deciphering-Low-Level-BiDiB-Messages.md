@@ -29,11 +29,18 @@ The data can be decoded by looking at [Accessory Control (4.6.4. Uplink: Message
 
 # Example 2
 
-One can see the single bytes of
-the BM_ADDRESS message, which lead to the log messages that train cargo
-entered segment 6:
-	- 0xa3: message type (BM_ADDRESS)
-	- 0x06: segment number
-	- 0x02 and 0x00: first train address
-	- 0x01 and 0x80: second train address
-So there are really both addresses reported by the BiDiB system.
+The occupancy of a track output has changed. Suppose the following BiDiB notification message is received:
+
+```0x08 0x00 0xda 0xa3 0x06 0x02 0x00 0x01 0x80```
+
+We can break this message down:
+* MSG_LENGTH: 0x08 (8 bytes long, excluding this MSG_LENGTH byte)
+* MSG_ADDR: 0x00 (GBMboost Master board)
+* MSG_NUM: 0xda (monotonically increasing message index to check for lost messages)
+* MSG_TYPE: 0xa3 ([MSG_BM_ADDRESS](https://github.com/uniba-swt/libbidib/blob/master/include/definitions/bidib_messages.h#L294))
+* DATA: 0x06 0x02 0x00 0x01 0x80 (to be decoded)
+
+The data can be decoded by looking at [Occupancy Detection (4.7.7. Uplink: Messages for bidi detectors)](http://bidib.org/protokoll/bidib_occ_e.html#T477):
+MNUM: 0x06 (track segment with address 0x06)
+ADDR_L ADDR_H: 0x02 0x00 (address of first train is `0x02`; left side towards detector)
+ADDR_L ADDR_H: 0x01 0x80 (address of second train is `0x01`; right side towards detector)
