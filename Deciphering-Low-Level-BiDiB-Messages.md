@@ -8,13 +8,13 @@
 
 # Example 1
 
-A servo is connected to address `0x0a` and the command `0x01` is sent to set the servo into the "normal" position. Suppose we receive the following BiDiB error message:
+A servo is connected to address `0x0a` of a OneControl board (address `0x01`) and the command `0x01` is sent to set the servo into the "normal" position. Suppose we receive the following BiDiB error message:
 
 ```SWTbahn error message queue: 0x09 0x01 0x00 0x0f 0xb8 0x0a 0x01 0x02 0x80 0x06```
 
 We can break the message down:
 * MSG_LENGTH: 0x09 (9 bytes long, excluding this MSG_LENGTH byte)
-* MSG_ADDR: 0x01 0x00 (last byte of MSG_ADDR is always 0)
+* MSG_ADDR: 0x01 0x00 (OneControl board; last byte of MSG_ADDR is always 0x00)
 * MSG_NUM: 0x0f (monotonically increasing message index to check for lost messages)
 * MSG_TYPE: 0xb8 ([MSG_ACCESSORY_STATE](https://github.com/uniba-swt/libbidib/blob/master/include/definitions/bidib_messages.h#L317))
 * DATA: 0x0a 0x01 0x02 0x80 0x06 (to be decoded)
