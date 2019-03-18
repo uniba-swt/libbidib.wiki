@@ -19,7 +19,7 @@ We can break the message down:
 * MSG_TYPE: 0xb8 ([MSG_ACCESSORY_STATE](https://github.com/uniba-swt/libbidib/blob/master/include/definitions/bidib_messages.h#L317))
 * DATA: 0x0a 0x01 0x02 0x80 0x06 (to be decoded)
 
-The data can be decoded by looking at [Accessory Control (4.6.4. Uplink: Messages for accessory functions)] (http://bidib.org/protokoll/bidib_control_accessory_e.html#T464):
+The data can be decoded by looking at [Accessory Control (4.6.4. Uplink: Messages for accessory functions)](http://bidib.org/protokoll/bidib_control_accessory_e.html#T464):
 * ANUM: 0x0a (servo is at address `0x0a`)
 * ASPECT: 0x01 ("normal" position)
 * TOTAL: 0x02 (servo has 2 possible positions)
