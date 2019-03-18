@@ -4,4 +4,4 @@
 
 [Deciphering Low-Level BiDiB Messages](deciphering-low-level-bidib-messages)
 
-[Ignoring Changes to Versioned File in Git](ignore-changes-to-versioned-file-in-git)
+[Stop Tracking Changes to Versioned File in Git](stop-tracking-changes-to-versioned-file-in-git)
