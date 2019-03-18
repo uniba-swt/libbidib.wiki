@@ -29,7 +29,7 @@ The data can be decoded by looking at [Accessory Control (4.6.4. Uplink: Message
 
 # Example 2
 
-The occupancy of a track output has changed. Suppose the following BiDiB notification message is received:
+The occupancy of a track output (address `0x06`) has changed. Suppose the following BiDiB notification message is received:
 
 ```0x08 0x00 0xda 0xa3 0x06 0x02 0x00 0x01 0x80```
 
