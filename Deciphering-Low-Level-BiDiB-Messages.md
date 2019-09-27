@@ -48,7 +48,7 @@ The data can be decoded by looking at [Accessory Control (4.6.4. Uplink: Message
 * EXECUTE: 0x01 (bit 7 is 0, so normal operation with target state not reached; WAIT provides the cause)
 * WAIT: 0x11 (switch time of 1.7s)
 
-In summary, the OneControl board is waiting the servo to finish switching. Suppose a subsequent BiDiB feedback message is received about two seconds later (i.e., after the 1.7s switch time):
+In summary, the OneControl board is waiting for the servo to finish switching. Suppose a subsequent BiDiB feedback message is received about two seconds later (i.e., after the 1.7s switch time):
 
 `Sep 24 16:55:49: Message bytes: 0x09 0x04 0x00 0x1e 0xb8 0x00 0x01 0x02 0x80 0x06`
 
