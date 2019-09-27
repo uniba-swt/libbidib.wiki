@@ -25,8 +25,50 @@ The data can be decoded by looking at [Accessory Control (4.6.4. Uplink: Message
 * EXECUTE: 0x80 (bit 7 is 1, so an error has occurred; WAIT provides the cause)
 * WAIT: 0x06 (feedback error)
 
+In summary, the servo could not be switched into its required position.
+
 
 # Example 2
+
+A servo is connected to address `0x00` of a OneControl board (address `0x04`) and the command `0x01` is sent to set the servo into the "normal" position. Suppose the servo was disconnected when the command is sent, and that we receive the following BiDiB feedback message:
+
+`Sep 24 16:55:47: Message bytes: 0x09 0x04 0x00 0x18 0xb8 0x00 0x01 0x02 0x01 0x11`
+
+We can break the message down:
+* MSG_LENGTH: 0x09 (9 bytes long, excluding this MSG_LENGTH byte)
+* MSG_ADDR: 0x04 0x00 (OneControl board)
+* MSG_NUM: 0x18 (monotonically increasing message index to check for lost messages)
+* MSG_TYPE: 0xb8 ([MSG_ACCESSORY_STATE](https://github.com/uniba-swt/libbidib/blob/master/include/definitions/bidib_messages.h#L317))
+* DATA: 0x00 0x01 0x02 0x01 0x11 (to be decoded)
+
+The data can be decoded by looking at [Accessory Control (4.6.4. Uplink: Messages for accessory functions)](http://bidib.org/protokoll/bidib_control_accessory_e.html#T464):
+* ANUM: 0x00 (servo is at address `0x00`)
+* ASPECT: 0x01 ("normal" position)
+* TOTAL: 0x02 (servo has 2 possible positions)
+* EXECUTE: 0x01 (bit 7 is 0, so normal operation with target state not reached; WAIT provides the cause)
+* WAIT: 0x11 (switch time of 1.7s)
+
+In summary, the OneControl board is waiting the servo to finish switching. Suppose a subsequent BiDiB feedback message is received about two seconds later (i.e., after the 1.7s switch time):
+
+`Sep 24 16:55:49: Message bytes: 0x09 0x04 0x00 0x1e 0xb8 0x00 0x01 0x02 0x80 0x06`
+
+* MSG_LENGTH: 0x09 (9 bytes long, excluding this MSG_LENGTH byte)
+* MSG_ADDR: 0x04 0x00 (OneControl board)
+* MSG_NUM: 0x1e (monotonically increasing message index to check for lost messages)
+* MSG_TYPE: 0xb8 ([MSG_ACCESSORY_STATE](https://github.com/uniba-swt/libbidib/blob/master/include/definitions/bidib_messages.h#L317))
+* DATA: 0x00 0x01 0x02 0x80 0x06 (to be decoded)
+
+We decode the data:
+* ANUM: 0x00 (servo is at address `0x00`)
+* ASPECT: 0x01 ("normal" position)
+* TOTAL: 0x02 (servo has 2 possible positions)
+* EXECUTE: 0x80 (bit 7 is 1, so an error has occurred; WAIT provides the cause)
+* WAIT: 0x06 (feedback error)
+
+In summary, the initial feedback reported that the servo had not moved into position, and the subsequent feedback reported that the servo could not be switched to its required position.
+
+
+# Example 3
 
 The occupancy of a track output (address `0x06`) has changed. Suppose the following BiDiB notification message is received:
 
