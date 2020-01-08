@@ -86,4 +86,4 @@ The data can be decoded by looking at [Occupancy Detection (4.7.4. Uplink: Messa
 * ADDR_L ADDR_H: 0x02 0x00 (address of first train is `0x02`; left side towards detector)
 * ADDR_L ADDR_H: 0x01 0x80 (address of second train is `0x01`; right side towards detector)
 
-In summary, two trains (addresses `0x01` and `0x02` are now on track segment `0x06`.
+In summary, two trains (addresses `0x01` and `0x02`) are now on track segment `0x06`.
