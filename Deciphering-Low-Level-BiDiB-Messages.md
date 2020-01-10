@@ -83,7 +83,7 @@ We can break this message down:
 
 The data can be decoded by looking at [Occupancy Detection (4.7.4. Uplink: Messages for occupancy detectors)](http://bidib.org/protokoll/bidib_occ_e.html#T474):
 * MNUM: 0x06 (track segment with address `0x06`)
-* ADDR_L ADDR_H: 0x02 0x00 (address of first train is `0x02`; left side towards detector)
-* ADDR_L ADDR_H: 0x01 0x80 (address of second train is `0x01`; right side towards detector)
+* ADDR_L ADDR_H: 0x02 0x00 (address of first train is `0x02`, orientated to the left)
+* ADDR_L ADDR_H: 0x01 0x80 (address of second train is `0x01`, orientated to the right)
 
 In summary, two trains (addresses `0x01` and `0x02`) are now on track segment `0x06`.
