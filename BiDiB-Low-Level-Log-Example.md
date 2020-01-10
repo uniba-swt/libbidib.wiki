@@ -1,9 +1,9 @@
 Examples of the low-level log messages that may be produced during the startup 
 and shutdown of the BiDiB library are annotated below. An example of a full log
-can be found in [`project-root/example/syslog_2020_01_10.txt`](../../example/syslog_2020_01_10.txt).
+can be found in [`project-root/example/syslog_2020_01_10.txt`](../../blob/master/example/syslog_2020_01_10.txt).
 
 * [BiDiB Library Startup](#BiDiB-Library-Startup)
-* [SWTbahn Server Shutdown](#SWTbahn-Server-Shutdown)
+* [BiDiB Library Shutdown](#BiDib-Library-Shutdown)
 
 # BiDiB Library Startup
 ```
@@ -1196,7 +1196,7 @@ Jan 10 19:37:54 raspberrypi2 swtbahn: libbidib: Received from: 0x00 0x00 0x00 0x
 Jan 10 19:37:54 raspberrypi2 swtbahn: libbidib: Message bytes: 0x09 0x00 0x6c 0xb2 0x00 0x43 0x01 0x96 0x02 0x12
 ```
 
-# SWTbahn Server Shutdown
+# BiDiB Library Shutdown
 ```
 Jan 10 19:37:54 raspberrypi2 swtbahn: server: Request: Stop
 Jan 10 19:37:54 raspberrypi2 swtbahn: libbidib: Received packet
