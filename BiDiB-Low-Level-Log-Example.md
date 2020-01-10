@@ -1,6 +1,9 @@
 Examples of the low-level log messages that may be produced during the startup 
 and shutdown of the BiDiB library are annotated below. An example of a full log
 can be found in [`project-root/example/syslog_2020_01_10.txt`](../../blob/master/example/syslog_2020_01_10.txt).
+You may quickly realise that the log messages produced by separate BiDiB functions
+may overlap in an interleaving manner. This makes the interpretation of low-level 
+BiDib log files difficult.
 
 * [BiDiB Library Startup](#BiDiB-Library-Startup)
 * [BiDiB Library Shutdown](#BiDib-Library-Shutdown)
