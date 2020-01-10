@@ -9,12 +9,27 @@ can be found in [`project-root/example/syslog_2020_01_10.txt`](../../blob/master
 ```
 Jan 10 19:30:04 raspberrypi2 swtbahn: server: SWTbahn server started
 Jan 10 19:37:42 raspberrypi2 swtbahn: server: Request: Start, session id: 1578681462
+```
+Execute `bidib_start_serial()`
+```
 Jan 10 19:37:42 raspberrypi2 swtbahn: libbidib: libbidib started
+```
+Initialise the BiDiB state object: `bidib_state_init()`
+```
 Jan 10 19:37:42 raspberrypi2 swtbahn: libbidib: SecAck on for board master
 Jan 10 19:37:42 raspberrypi2 swtbahn: libbidib: Config loaded successfully
+```
+Initialise the serial port: `bidib_serial_port_init()`
+```
 Jan 10 19:37:42 raspberrypi2 swtbahn: libbidib: Serial port opened
+```
+Set the serial read source and write destination: `bidib_set_read_src()` and `bidib_set_write_dest()`
+```
 Jan 10 19:37:42 raspberrypi2 swtbahn: libbidib: Read function was set
 Jan 10 19:37:42 raspberrypi2 swtbahn: libbidib: Write function was set
+```
+Set the serial baudrate: `bidib_detect_baudrate()`
+```
 Jan 10 19:37:42 raspberrypi2 swtbahn: libbidib: Trying baud rate 1000000
 Jan 10 19:37:42 raspberrypi2 swtbahn: libbidib: Send to: 0x00 0x00 0x00 0x00 seq: 0 type: MSG_SYS_DISABLE (0x04) action id: 0
 Jan 10 19:37:42 raspberrypi2 swtbahn: libbidib: Message bytes: 0x03 0x00 0x00 0x04
@@ -52,14 +67,33 @@ Jan 10 19:37:43 raspberrypi2 swtbahn: libbidib: Used output buffer for 0x00 0x00
 Jan 10 19:37:43 raspberrypi2 swtbahn: libbidib: Received from: 0x00 0x00 0x00 0x00 seq: 0 type: MSG_SYS_MAGIC (0x81) action id: 0
 Jan 10 19:37:43 raspberrypi2 swtbahn: libbidib: Message bytes: 0x05 0x00 0x00 0x81 0xfe 0xaf
 Jan 10 19:37:43 raspberrypi2 swtbahn: libbidib: Connection to interface established
+```
+Reset the BiDiB boards: `bidib_send_sys_reset()`
+1. `bidib_buffer_message_without_data()`
+```
 Jan 10 19:37:43 raspberrypi2 swtbahn: libbidib: Send to: 0x00 0x00 0x00 0x00 seq: 1 type: MSG_SYS_RESET (0x09) action id: 0
 Jan 10 19:37:43 raspberrypi2 swtbahn: libbidib: Message bytes: 0x03 0x00 0x01 0x09
 Jan 10 19:37:43 raspberrypi2 swtbahn: libbidib: Used output buffer for 0x00 0x00 0x00 0x00 is 6 byte
 Jan 10 19:37:43 raspberrypi2 swtbahn: libbidib: Cache flushed
+```
+2. `bidib_node_state_table_reset()`
+```
 Jan 10 19:37:45 raspberrypi2 swtbahn: libbidib: Node state table reset
+```
+3. `bidib_uplink_queue_reset()`
+```
 Jan 10 19:37:45 raspberrypi2 swtbahn: libbidib: Message queue reset
+```
+4. `bidib_uplink_error_queue_reset()`
+```
 Jan 10 19:37:45 raspberrypi2 swtbahn: libbidib: Error message queue reset
+```
+5. `bidib_uplink_intern_queue_reset()`
+```
 Jan 10 19:37:45 raspberrypi2 swtbahn: libbidib: Intern message queue reset
+```
+6. `bidib_state_init_allocation_table()`
+```
 Jan 10 19:37:45 raspberrypi2 swtbahn: libbidib: Add to node state table: 0x00 0x00 0x00 0x00
 Jan 10 19:37:45 raspberrypi2 swtbahn: libbidib: Send to: 0x00 0x00 0x00 0x00 seq: 1 type: MSG_NODETAB_GETALL (0x0b) action id: 0
 Jan 10 19:37:45 raspberrypi2 swtbahn: libbidib: Message bytes: 0x03 0x00 0x01 0x0b
@@ -134,6 +168,9 @@ Jan 10 19:37:45 raspberrypi2 swtbahn: libbidib: Board onecontrol1 connected with
 Jan 10 19:37:45 raspberrypi2 swtbahn: libbidib: Board lightcontrol1 connected with address 0x02 0x00 0x00 0x00
 Jan 10 19:37:45 raspberrypi2 swtbahn: libbidib: Board onecontrol2 connected with address 0x03 0x00 0x00 0x00
 Jan 10 19:37:45 raspberrypi2 swtbahn: libbidib: Board lightcontrol2 connected with address 0x04 0x00 0x00 0x00
+```
+7. `bidib_send_get_pkt_capacity()`
+```
 Jan 10 19:37:45 raspberrypi2 swtbahn: libbidib: Send to: 0x00 0x00 0x00 0x00 seq: 7 type: MSG_GET_PKT_CAPACITY (0x0a) action id: 0
 Jan 10 19:37:45 raspberrypi2 swtbahn: libbidib: Message bytes: 0x03 0x00 0x07 0x0a
 Jan 10 19:37:45 raspberrypi2 swtbahn: libbidib: Used output buffer for 0x00 0x00 0x00 0x00 is 5 byte
@@ -141,6 +178,9 @@ Jan 10 19:37:45 raspberrypi2 swtbahn: libbidib: Cache flushed
 Jan 10 19:37:45 raspberrypi2 swtbahn: libbidib: Cache flushed
 Jan 10 19:37:45 raspberrypi2 swtbahn: libbidib: Cache flushed
 Jan 10 19:37:45 raspberrypi2 swtbahn: libbidib: Cache flushed
+```
+8. `bidib_state_set_board_features()`
+```
 Jan 10 19:37:45 raspberrypi2 swtbahn: libbidib: Send to: 0x00 0x00 0x00 0x00 seq: 8 type: MSG_FEATURE_SET (0x13) action id: 0
 Jan 10 19:37:45 raspberrypi2 swtbahn: libbidib: Message bytes: 0x05 0x00 0x08 0x13 0x03 0x14
 Jan 10 19:37:45 raspberrypi2 swtbahn: libbidib: Used output buffer for 0x00 0x00 0x00 0x00 is 11 byte
@@ -158,9 +198,15 @@ Jan 10 19:37:45 raspberrypi2 swtbahn: libbidib: Cache flushed
 Jan 10 19:37:45 raspberrypi2 swtbahn: libbidib: Used output buffer for 0x00 0x00 0x00 0x00 is 0 byte
 Jan 10 19:37:45 raspberrypi2 swtbahn: libbidib: Received from: 0x00 0x00 0x00 0x00 seq: 8 type: MSG_FEATURE (0x90) action id: 0
 Jan 10 19:37:45 raspberrypi2 swtbahn: libbidib: Message bytes: 0x05 0x00 0x08 0x90 0x03 0x14
+```
+9. `bidib_send_sys_enable()`
+```
 Jan 10 19:37:45 raspberrypi2 swtbahn: libbidib: Send to: 0x00 0x00 0x00 0x00 seq: 9 type: MSG_SYS_ENABLE (0x03) action id: 0
 Jan 10 19:37:45 raspberrypi2 swtbahn: libbidib: Message bytes: 0x03 0x00 0x09 0x03
 Jan 10 19:37:45 raspberrypi2 swtbahn: libbidib: Used output buffer for 0x00 0x00 0x00 0x00 is 0 byte
+```
+10. `bidib_state_reset_train_params()`
+```
 Jan 10 19:37:45 raspberrypi2 swtbahn: libbidib: Send to: 0x00 0x00 0x00 0x00 seq: 10 type: MSG_CS_DRIVE (0x64) action id: 0
 Jan 10 19:37:45 raspberrypi2 swtbahn: libbidib: Message bytes: 0x0c 0x00 0x0a 0x64 0x01 0x00 0x03 0x00 0x00 0x00 0x00 0x00 0x00
 Jan 10 19:37:45 raspberrypi2 swtbahn: libbidib: Used output buffer for 0x00 0x00 0x00 0x00 is 7 byte
@@ -177,6 +223,9 @@ Jan 10 19:37:45 raspberrypi2 swtbahn: libbidib: Send to: 0x00 0x00 0x00 0x00 seq
 Jan 10 19:37:45 raspberrypi2 swtbahn: libbidib: Message bytes: 0x0c 0x00 0x0e 0x64 0x06 0x00 0x03 0x00 0x00 0x00 0x00 0x00 0x00
 Jan 10 19:37:45 raspberrypi2 swtbahn: libbidib: Used output buffer for 0x00 0x00 0x00 0x00 is 35 byte
 Jan 10 19:37:45 raspberrypi2 swtbahn: libbidib: Cache flushed
+```
+11. `bidib_set_track_output_state_all()`
+```
 Jan 10 19:37:45 raspberrypi2 swtbahn: libbidib: Set all track outputs to state: 0x03 with action id: 1
 Jan 10 19:37:45 raspberrypi2 swtbahn: libbidib: Send to: 0x00 0x00 0x00 0x00 seq: 15 type: MSG_CS_SET_STATE (0x62) action id: 1
 Jan 10 19:37:45 raspberrypi2 swtbahn: libbidib: Message bytes: 0x04 0x00 0x0f 0x62 0x03
@@ -235,6 +284,9 @@ Jan 10 19:37:45 raspberrypi2 swtbahn: libbidib: Segment: seg37 is being entered 
 Jan 10 19:37:45 raspberrypi2 swtbahn: libbidib: Received packet
 Jan 10 19:37:45 raspberrypi2 swtbahn: libbidib: CRC correct, split packet in messages
 Jan 10 19:37:45 raspberrypi2 swtbahn: libbidib: Received from: 0x00 0x00 0x00 0x00 seq: 18 type: MSG_BOOST_DIAGNOSTIC (0xb2) action id: 0
+```
+12. `bidib_state_query_occupancy()`
+```
 Jan 10 19:37:45 raspberrypi2 swtbahn: libbidib: Message bytes: 0x09 0x00 0x12 0xb2 0x00 0x37 0x01 0x97 0x02 0x12
 Jan 10 19:37:45 raspberrypi2 swtbahn: libbidib: Send to: 0x00 0x00 0x00 0x00 seq: 16 type: MSG_BM_GET_RANGE (0x20) action id: 0
 Jan 10 19:37:45 raspberrypi2 swtbahn: libbidib: Message bytes: 0x05 0x00 0x10 0x20 0x00 0x30
@@ -406,6 +458,9 @@ Jan 10 19:37:46 raspberrypi2 swtbahn: libbidib: CRC correct, split packet in mes
 Jan 10 19:37:46 raspberrypi2 swtbahn: libbidib: Received from: 0x03 0x00 0x00 0x00 seq: 0 type: MSG_LC_STAT (0xc0) action id: 0
 Jan 10 19:37:46 raspberrypi2 swtbahn: libbidib: Message bytes: 0x07 0x03 0x00 0x00 0xc0 0x27 0x00 0x01
 Jan 10 19:37:46 raspberrypi2 swtbahn: libbidib: No peripheral on port 0x27 0x00 configured for node address 0x03 0x00 0x00 0x0
+```
+13. `bidib_state_set_initial_values()`
+```
 Jan 10 19:37:46 raspberrypi2 swtbahn: libbidib: Switch point: point2 on board: onecontrol1 (0x01 0x00 0x00 0x00) to aspect: normal (0x01) with action id: 2
 Jan 10 19:37:46 raspberrypi2 swtbahn: libbidib: Add to node state table: 0x01 0x00 0x00 0x00
 Jan 10 19:37:46 raspberrypi2 swtbahn: libbidib: Send to: 0x01 0x00 0x00 0x00 seq: 1 type: MSG_ACCESSORY_SET (0x38) action id: 2
@@ -967,238 +1022,14 @@ Jan 10 19:37:46 raspberrypi2 swtbahn: libbidib: CRC correct, split packet in mes
 Jan 10 19:37:46 raspberrypi2 swtbahn: libbidib: Cache flushed
 Jan 10 19:37:46 raspberrypi2 swtbahn: libbidib: Used output buffer for 0x00 0x00 0x00 0x00 is 0 byte
 Jan 10 19:37:46 raspberrypi2 swtbahn: libbidib: Received from: 0x00 0x00 0x00 0x00 seq: 73 type: MSG_CS_DRIVE_ACK (0xe2) action id: 53
-Jan 10 19:37:46 raspberrypi2 swtbahn: libbidib: Message bytes: 0x06 0x00 0x49 0xe2 0x06 0x00 0x01
-Jan 10 19:37:46 raspberrypi2 swtbahn: libbidib: Received packet
-Jan 10 19:37:46 raspberrypi2 swtbahn: libbidib: CRC correct, split packet in messages
-Jan 10 19:37:46 raspberrypi2 swtbahn: libbidib: Received from: 0x00 0x00 0x00 0x00 seq: 74 type: MSG_BM_DYN_STATE (0xaa) action id: 0
-Jan 10 19:37:46 raspberrypi2 swtbahn: libbidib: Message bytes: 0x08 0x00 0x4a 0xaa 0x03 0x02 0x00 0x01 0x00
-Jan 10 19:37:46 raspberrypi2 swtbahn: server: SWTbahn error message queue: 0x06 0x03 0x00 0x01 0x86 0x04 0x09
-Jan 10 19:37:46 raspberrypi2 swtbahn: server: SWTbahn error message queue: 0x06 0x02 0x00 0x00 0x86 0x04 0x0c
-Jan 10 19:37:46 raspberrypi2 swtbahn: server: SWTbahn error message queue: 0x06 0x04 0x00 0x00 0x86 0x04 0x0a
-Jan 10 19:37:46 raspberrypi2 swtbahn: libbidib: Received packet
-Jan 10 19:37:46 raspberrypi2 swtbahn: libbidib: CRC correct, split packet in messages
-Jan 10 19:37:46 raspberrypi2 swtbahn: libbidib: Received from: 0x00 0x00 0x00 0x00 seq: 75 type: MSG_BM_DYN_STATE (0xaa) action id: 0
-Jan 10 19:37:46 raspberrypi2 swtbahn: libbidib: Message bytes: 0x08 0x00 0x4b 0xaa 0x29 0x05 0x00 0x01 0x00
-Jan 10 19:37:47 raspberrypi2 swtbahn: libbidib: Received packet
-Jan 10 19:37:47 raspberrypi2 swtbahn: libbidib: CRC correct, split packet in messages
-Jan 10 19:37:47 raspberrypi2 swtbahn: libbidib: Received from: 0x03 0x00 0x00 0x00 seq: 10 type: MSG_LC_STAT (0xc0) action id: 0
-Jan 10 19:37:47 raspberrypi2 swtbahn: libbidib: Message bytes: 0x07 0x03 0x00 0x0a 0xc0 0x27 0x00 0x00
-Jan 10 19:37:47 raspberrypi2 swtbahn: libbidib: No peripheral on port 0x27 0x00 configured for node address 0x03 0x00 0x00 0x0
-Jan 10 19:37:47 raspberrypi2 swtbahn: libbidib: Received packet
-Jan 10 19:37:47 raspberrypi2 swtbahn: libbidib: CRC correct, split packet in messages
-Jan 10 19:37:47 raspberrypi2 swtbahn: libbidib: Received from: 0x00 0x00 0x00 0x00 seq: 76 type: MSG_BOOST_DIAGNOSTIC (0xb2) action id: 0
-Jan 10 19:37:47 raspberrypi2 swtbahn: libbidib: Message bytes: 0x09 0x00 0x4c 0xb2 0x00 0x42 0x01 0x97 0x02 0x12
-Jan 10 19:37:47 raspberrypi2 swtbahn: libbidib: Received packet
-Jan 10 19:37:47 raspberrypi2 swtbahn: libbidib: CRC correct, split packet in messages
-Jan 10 19:37:47 raspberrypi2 swtbahn: libbidib: Received from: 0x00 0x00 0x00 0x00 seq: 77 type: MSG_BM_DYN_STATE (0xaa) action id: 0
-Jan 10 19:37:47 raspberrypi2 swtbahn: libbidib: Message bytes: 0x08 0x00 0x4d 0xaa 0x18 0x06 0x00 0x01 0x00
-Jan 10 19:37:47 raspberrypi2 swtbahn: libbidib: Received packet
-Jan 10 19:37:47 raspberrypi2 swtbahn: libbidib: CRC correct, split packet in messages
-Jan 10 19:37:47 raspberrypi2 swtbahn: libbidib: Received from: 0x00 0x00 0x00 0x00 seq: 78 type: MSG_BM_DYN_STATE (0xaa) action id: 0
-Jan 10 19:37:47 raspberrypi2 swtbahn: libbidib: Message bytes: 0x08 0x00 0x4e 0xaa 0x03 0x02 0x00 0x01 0x00
-Jan 10 19:37:47 raspberrypi2 swtbahn: libbidib: Received packet
-Jan 10 19:37:47 raspberrypi2 swtbahn: libbidib: CRC correct, split packet in messages
-Jan 10 19:37:47 raspberrypi2 swtbahn: libbidib: Received from: 0x00 0x00 0x00 0x00 seq: 79 type: MSG_BM_DYN_STATE (0xaa) action id: 0
-Jan 10 19:37:47 raspberrypi2 swtbahn: libbidib: Message bytes: 0x08 0x00 0x4f 0xaa 0x29 0x05 0x00 0x01 0x00
-Jan 10 19:37:47 raspberrypi2 swtbahn: libbidib: Received packet
-Jan 10 19:37:47 raspberrypi2 swtbahn: libbidib: CRC correct, split packet in messages
-Jan 10 19:37:47 raspberrypi2 swtbahn: libbidib: Received from: 0x01 0x00 0x00 0x00 seq: 9 type: MSG_ACCESSORY_STATE (0xb8) action id: 0
-Jan 10 19:37:47 raspberrypi2 swtbahn: libbidib: Message bytes: 0x09 0x01 0x00 0x09 0xb8 0x01 0x01 0x02 0x00 0x00
-Jan 10 19:37:47 raspberrypi2 swtbahn: libbidib: Received from: 0x01 0x00 0x00 0x00 seq: 10 type: MSG_ACCESSORY_STATE (0xb8) action id: 0
-Jan 10 19:37:47 raspberrypi2 swtbahn: libbidib: Message bytes: 0x09 0x01 0x00 0x0a 0xb8 0x03 0x01 0x02 0x00 0x00
-Jan 10 19:37:48 raspberrypi2 swtbahn: libbidib: Received packet
-Jan 10 19:37:48 raspberrypi2 swtbahn: libbidib: CRC correct, split packet in messages
-Jan 10 19:37:48 raspberrypi2 swtbahn: libbidib: Received from: 0x03 0x00 0x00 0x00 seq: 11 type: MSG_LC_STAT (0xc0) action id: 0
-Jan 10 19:37:48 raspberrypi2 swtbahn: libbidib: Message bytes: 0x07 0x03 0x00 0x0b 0xc0 0x27 0x00 0x01
-Jan 10 19:37:48 raspberrypi2 swtbahn: libbidib: No peripheral on port 0x27 0x00 configured for node address 0x03 0x00 0x00 0x0
-Jan 10 19:37:48 raspberrypi2 swtbahn: libbidib: Received packet
-Jan 10 19:37:48 raspberrypi2 swtbahn: libbidib: CRC correct, split packet in messages
-Jan 10 19:37:48 raspberrypi2 swtbahn: libbidib: Received from: 0x01 0x00 0x00 0x00 seq: 11 type: MSG_ACCESSORY_STATE (0xb8) action id: 0
-Jan 10 19:37:48 raspberrypi2 swtbahn: libbidib: Message bytes: 0x09 0x01 0x00 0x0b 0xb8 0x05 0x01 0x02 0x00 0x00
-Jan 10 19:37:48 raspberrypi2 swtbahn: libbidib: Received packet
-Jan 10 19:37:48 raspberrypi2 swtbahn: libbidib: CRC correct, split packet in messages
-Jan 10 19:37:48 raspberrypi2 swtbahn: libbidib: Received from: 0x03 0x00 0x00 0x00 seq: 12 type: MSG_ACCESSORY_STATE (0xb8) action id: 0
-Jan 10 19:37:48 raspberrypi2 swtbahn: libbidib: Message bytes: 0x09 0x03 0x00 0x0c 0xb8 0x00 0x01 0x02 0x00 0x00
-Jan 10 19:37:48 raspberrypi2 swtbahn: libbidib: Received from: 0x03 0x00 0x00 0x00 seq: 13 type: MSG_ACCESSORY_STATE (0xb8) action id: 0
-Jan 10 19:37:48 raspberrypi2 swtbahn: libbidib: Message bytes: 0x09 0x03 0x00 0x0d 0xb8 0x01 0x01 0x02 0x00 0x00
-Jan 10 19:37:48 raspberrypi2 swtbahn: libbidib: Received packet
-Jan 10 19:37:48 raspberrypi2 swtbahn: libbidib: CRC correct, split packet in messages
-Jan 10 19:37:48 raspberrypi2 swtbahn: libbidib: Received from: 0x03 0x00 0x00 0x00 seq: 14 type: MSG_ACCESSORY_STATE (0xb8) action id: 0
-Jan 10 19:37:48 raspberrypi2 swtbahn: libbidib: Message bytes: 0x09 0x03 0x00 0x0e 0xb8 0x02 0x01 0x02 0x00 0x00
-Jan 10 19:37:48 raspberrypi2 swtbahn: libbidib: Received packet
-Jan 10 19:37:48 raspberrypi2 swtbahn: libbidib: CRC correct, split packet in messages
-Jan 10 19:37:48 raspberrypi2 swtbahn: libbidib: Received from: 0x01 0x00 0x00 0x00 seq: 12 type: MSG_ACCESSORY_STATE (0xb8) action id: 0
-Jan 10 19:37:48 raspberrypi2 swtbahn: libbidib: Message bytes: 0x09 0x01 0x00 0x0c 0xb8 0x00 0x01 0x02 0x00 0x00
-Jan 10 19:37:48 raspberrypi2 swtbahn: libbidib: Received from: 0x01 0x00 0x00 0x00 seq: 13 type: MSG_ACCESSORY_STATE (0xb8) action id: 0
-Jan 10 19:37:48 raspberrypi2 swtbahn: libbidib: Message bytes: 0x09 0x01 0x00 0x0d 0xb8 0x02 0x01 0x02 0x00 0x00
-Jan 10 19:37:48 raspberrypi2 swtbahn: libbidib: Received from: 0x01 0x00 0x00 0x00 seq: 14 type: MSG_ACCESSORY_STATE (0xb8) action id: 0
-Jan 10 19:37:48 raspberrypi2 swtbahn: libbidib: Message bytes: 0x09 0x01 0x00 0x0e 0xb8 0x04 0x01 0x02 0x00 0x00
-Jan 10 19:37:48 raspberrypi2 swtbahn: libbidib: Received packet
-Jan 10 19:37:48 raspberrypi2 swtbahn: libbidib: CRC correct, split packet in messages
-Jan 10 19:37:48 raspberrypi2 swtbahn: libbidib: Received from: 0x03 0x00 0x00 0x00 seq: 15 type: MSG_ACCESSORY_STATE (0xb8) action id: 0
-Jan 10 19:37:48 raspberrypi2 swtbahn: libbidib: Message bytes: 0x09 0x03 0x00 0x0f 0xb8 0x03 0x01 0x02 0x00 0x00
-Jan 10 19:37:48 raspberrypi2 swtbahn: libbidib: Received from: 0x03 0x00 0x00 0x00 seq: 16 type: MSG_ACCESSORY_STATE (0xb8) action id: 0
-Jan 10 19:37:48 raspberrypi2 swtbahn: libbidib: Message bytes: 0x09 0x03 0x00 0x10 0xb8 0x04 0x01 0x02 0x00 0x00
-Jan 10 19:37:48 raspberrypi2 swtbahn: libbidib: Received packet
-Jan 10 19:37:48 raspberrypi2 swtbahn: libbidib: CRC correct, split packet in messages
-Jan 10 19:37:48 raspberrypi2 swtbahn: libbidib: Received from: 0x03 0x00 0x00 0x00 seq: 17 type: MSG_ACCESSORY_STATE (0xb8) action id: 0
-Jan 10 19:37:48 raspberrypi2 swtbahn: libbidib: Message bytes: 0x09 0x03 0x00 0x11 0xb8 0x05 0x01 0x02 0x00 0x00
-Jan 10 19:37:48 raspberrypi2 swtbahn: libbidib: Received packet
-Jan 10 19:37:48 raspberrypi2 swtbahn: libbidib: CRC correct, split packet in messages
-Jan 10 19:37:48 raspberrypi2 swtbahn: libbidib: Received from: 0x00 0x00 0x00 0x00 seq: 80 type: MSG_BM_DYN_STATE (0xaa) action id: 0
-Jan 10 19:37:48 raspberrypi2 swtbahn: libbidib: Message bytes: 0x08 0x00 0x50 0xaa 0x18 0x06 0x00 0x01 0x00
-Jan 10 19:37:48 raspberrypi2 swtbahn: libbidib: Received packet
-Jan 10 19:37:48 raspberrypi2 swtbahn: libbidib: CRC correct, split packet in messages
-Jan 10 19:37:48 raspberrypi2 swtbahn: libbidib: Received from: 0x00 0x00 0x00 0x00 seq: 81 type: MSG_BOOST_DIAGNOSTIC (0xb2) action id: 0
-Jan 10 19:37:48 raspberrypi2 swtbahn: libbidib: Message bytes: 0x09 0x00 0x51 0xb2 0x00 0x43 0x01 0x97 0x02 0x12
-Jan 10 19:37:48 raspberrypi2 swtbahn: libbidib: Received packet
-Jan 10 19:37:48 raspberrypi2 swtbahn: libbidib: CRC correct, split packet in messages
-Jan 10 19:37:48 raspberrypi2 swtbahn: libbidib: Received from: 0x00 0x00 0x00 0x00 seq: 82 type: MSG_BM_DYN_STATE (0xaa) action id: 0
-Jan 10 19:37:48 raspberrypi2 swtbahn: libbidib: Message bytes: 0x08 0x00 0x52 0xaa 0x03 0x02 0x00 0x01 0x00
-Jan 10 19:37:48 raspberrypi2 swtbahn: libbidib: Received packet
-Jan 10 19:37:48 raspberrypi2 swtbahn: libbidib: CRC correct, split packet in messages
-Jan 10 19:37:48 raspberrypi2 swtbahn: libbidib: Received from: 0x00 0x00 0x00 0x00 seq: 83 type: MSG_BM_DYN_STATE (0xaa) action id: 0
-Jan 10 19:37:48 raspberrypi2 swtbahn: libbidib: Message bytes: 0x08 0x00 0x53 0xaa 0x29 0x05 0x00 0x01 0x00
-Jan 10 19:37:48 raspberrypi2 swtbahn: libbidib: Received packet
-Jan 10 19:37:48 raspberrypi2 swtbahn: libbidib: CRC correct, split packet in messages
-Jan 10 19:37:48 raspberrypi2 swtbahn: libbidib: Received from: 0x03 0x00 0x00 0x00 seq: 18 type: MSG_LC_STAT (0xc0) action id: 0
-Jan 10 19:37:48 raspberrypi2 swtbahn: libbidib: Message bytes: 0x07 0x03 0x00 0x12 0xc0 0x27 0x00 0x00
-Jan 10 19:37:48 raspberrypi2 swtbahn: libbidib: No peripheral on port 0x27 0x00 configured for node address 0x03 0x00 0x00 0x0
-Jan 10 19:37:49 raspberrypi2 swtbahn: libbidib: Received packet
-Jan 10 19:37:49 raspberrypi2 swtbahn: libbidib: CRC correct, split packet in messages
-Jan 10 19:37:49 raspberrypi2 swtbahn: libbidib: Received from: 0x00 0x00 0x00 0x00 seq: 84 type: MSG_BM_DYN_STATE (0xaa) action id: 0
-Jan 10 19:37:49 raspberrypi2 swtbahn: libbidib: Message bytes: 0x08 0x00 0x54 0xaa 0x18 0x06 0x00 0x01 0x00
-Jan 10 19:37:49 raspberrypi2 swtbahn: libbidib: Received packet
-Jan 10 19:37:49 raspberrypi2 swtbahn: libbidib: CRC correct, split packet in messages
-Jan 10 19:37:49 raspberrypi2 swtbahn: libbidib: Received from: 0x00 0x00 0x00 0x00 seq: 85 type: MSG_BM_DYN_STATE (0xaa) action id: 0
-Jan 10 19:37:49 raspberrypi2 swtbahn: libbidib: Message bytes: 0x08 0x00 0x55 0xaa 0x03 0x02 0x00 0x01 0x00
-Jan 10 19:37:49 raspberrypi2 swtbahn: libbidib: Received packet
-Jan 10 19:37:49 raspberrypi2 swtbahn: libbidib: CRC correct, split packet in messages
-Jan 10 19:37:49 raspberrypi2 swtbahn: libbidib: Received from: 0x00 0x00 0x00 0x00 seq: 86 type: MSG_BOOST_DIAGNOSTIC (0xb2) action id: 0
-Jan 10 19:37:49 raspberrypi2 swtbahn: libbidib: Message bytes: 0x09 0x00 0x56 0xb2 0x00 0x43 0x01 0x97 0x02 0x12
-Jan 10 19:37:49 raspberrypi2 swtbahn: libbidib: Received packet
-Jan 10 19:37:49 raspberrypi2 swtbahn: libbidib: CRC correct, split packet in messages
-Jan 10 19:37:49 raspberrypi2 swtbahn: libbidib: Received from: 0x00 0x00 0x00 0x00 seq: 87 type: MSG_BM_DYN_STATE (0xaa) action id: 0
-Jan 10 19:37:49 raspberrypi2 swtbahn: libbidib: Message bytes: 0x08 0x00 0x57 0xaa 0x29 0x05 0x00 0x01 0x00
-Jan 10 19:37:49 raspberrypi2 swtbahn: libbidib: Received packet
-Jan 10 19:37:49 raspberrypi2 swtbahn: libbidib: CRC correct, split packet in messages
-Jan 10 19:37:49 raspberrypi2 swtbahn: libbidib: Received from: 0x03 0x00 0x00 0x00 seq: 19 type: MSG_LC_STAT (0xc0) action id: 0
-Jan 10 19:37:49 raspberrypi2 swtbahn: libbidib: Message bytes: 0x07 0x03 0x00 0x13 0xc0 0x27 0x00 0x01
-Jan 10 19:37:49 raspberrypi2 swtbahn: libbidib: No peripheral on port 0x27 0x00 configured for node address 0x03 0x00 0x00 0x0
-Jan 10 19:37:50 raspberrypi2 swtbahn: libbidib: Received packet
-Jan 10 19:37:50 raspberrypi2 swtbahn: libbidib: CRC correct, split packet in messages
-Jan 10 19:37:50 raspberrypi2 swtbahn: libbidib: Received from: 0x00 0x00 0x00 0x00 seq: 88 type: MSG_BM_DYN_STATE (0xaa) action id: 0
-Jan 10 19:37:50 raspberrypi2 swtbahn: libbidib: Message bytes: 0x08 0x00 0x58 0xaa 0x18 0x06 0x00 0x01 0x00
-Jan 10 19:37:50 raspberrypi2 swtbahn: libbidib: Received packet
-Jan 10 19:37:50 raspberrypi2 swtbahn: libbidib: CRC correct, split packet in messages
-Jan 10 19:37:50 raspberrypi2 swtbahn: libbidib: Received from: 0x00 0x00 0x00 0x00 seq: 89 type: MSG_BM_DYN_STATE (0xaa) action id: 0
-Jan 10 19:37:50 raspberrypi2 swtbahn: libbidib: Message bytes: 0x08 0x00 0x59 0xaa 0x03 0x02 0x00 0x01 0x00
-Jan 10 19:37:50 raspberrypi2 swtbahn: libbidib: Received packet
-Jan 10 19:37:50 raspberrypi2 swtbahn: libbidib: CRC correct, split packet in messages
-Jan 10 19:37:50 raspberrypi2 swtbahn: libbidib: Received from: 0x00 0x00 0x00 0x00 seq: 90 type: MSG_BM_DYN_STATE (0xaa) action id: 0
-Jan 10 19:37:50 raspberrypi2 swtbahn: libbidib: Message bytes: 0x08 0x00 0x5a 0xaa 0x29 0x05 0x00 0x01 0x00
-Jan 10 19:37:50 raspberrypi2 swtbahn: libbidib: Received packet
-Jan 10 19:37:50 raspberrypi2 swtbahn: libbidib: CRC correct, split packet in messages
-Jan 10 19:37:50 raspberrypi2 swtbahn: libbidib: Received from: 0x00 0x00 0x00 0x00 seq: 91 type: MSG_BOOST_DIAGNOSTIC (0xb2) action id: 0
-Jan 10 19:37:50 raspberrypi2 swtbahn: libbidib: Message bytes: 0x09 0x00 0x5b 0xb2 0x00 0x43 0x01 0x97 0x02 0x12
-Jan 10 19:37:50 raspberrypi2 swtbahn: libbidib: Received packet
-Jan 10 19:37:50 raspberrypi2 swtbahn: libbidib: CRC correct, split packet in messages
-Jan 10 19:37:50 raspberrypi2 swtbahn: libbidib: Received from: 0x03 0x00 0x00 0x00 seq: 20 type: MSG_LC_STAT (0xc0) action id: 0
-Jan 10 19:37:50 raspberrypi2 swtbahn: libbidib: Message bytes: 0x07 0x03 0x00 0x14 0xc0 0x27 0x00 0x00
-Jan 10 19:37:50 raspberrypi2 swtbahn: libbidib: No peripheral on port 0x27 0x00 configured for node address 0x03 0x00 0x00 0x0
-Jan 10 19:37:50 raspberrypi2 swtbahn: libbidib: Received packet
-Jan 10 19:37:50 raspberrypi2 swtbahn: libbidib: CRC correct, split packet in messages
-Jan 10 19:37:50 raspberrypi2 swtbahn: libbidib: Received from: 0x00 0x00 0x00 0x00 seq: 92 type: MSG_BM_DYN_STATE (0xaa) action id: 0
-Jan 10 19:37:50 raspberrypi2 swtbahn: libbidib: Message bytes: 0x08 0x00 0x5c 0xaa 0x18 0x06 0x00 0x01 0x00
-Jan 10 19:37:51 raspberrypi2 swtbahn: libbidib: Received packet
-Jan 10 19:37:51 raspberrypi2 swtbahn: libbidib: CRC correct, split packet in messages
-Jan 10 19:37:51 raspberrypi2 swtbahn: libbidib: Received from: 0x00 0x00 0x00 0x00 seq: 93 type: MSG_BM_DYN_STATE (0xaa) action id: 0
-Jan 10 19:37:51 raspberrypi2 swtbahn: libbidib: Message bytes: 0x08 0x00 0x5d 0xaa 0x03 0x02 0x00 0x01 0x00
-Jan 10 19:37:51 raspberrypi2 swtbahn: libbidib: Received packet
-Jan 10 19:37:51 raspberrypi2 swtbahn: libbidib: CRC correct, split packet in messages
-Jan 10 19:37:51 raspberrypi2 swtbahn: libbidib: Received from: 0x00 0x00 0x00 0x00 seq: 94 type: MSG_BM_DYN_STATE (0xaa) action id: 0
-Jan 10 19:37:51 raspberrypi2 swtbahn: libbidib: Message bytes: 0x08 0x00 0x5e 0xaa 0x29 0x05 0x00 0x01 0x00
-Jan 10 19:37:51 raspberrypi2 swtbahn: libbidib: Received packet
-Jan 10 19:37:51 raspberrypi2 swtbahn: libbidib: CRC correct, split packet in messages
-Jan 10 19:37:51 raspberrypi2 swtbahn: libbidib: Received from: 0x00 0x00 0x00 0x00 seq: 95 type: MSG_BOOST_DIAGNOSTIC (0xb2) action id: 0
-Jan 10 19:37:51 raspberrypi2 swtbahn: libbidib: Message bytes: 0x09 0x00 0x5f 0xb2 0x00 0x42 0x01 0x96 0x02 0x12
-Jan 10 19:37:51 raspberrypi2 swtbahn: libbidib: Received packet
-Jan 10 19:37:51 raspberrypi2 swtbahn: libbidib: CRC correct, split packet in messages
-Jan 10 19:37:51 raspberrypi2 swtbahn: libbidib: Received from: 0x03 0x00 0x00 0x00 seq: 21 type: MSG_LC_STAT (0xc0) action id: 0
-Jan 10 19:37:51 raspberrypi2 swtbahn: libbidib: Message bytes: 0x07 0x03 0x00 0x15 0xc0 0x27 0x00 0x01
-Jan 10 19:37:51 raspberrypi2 swtbahn: libbidib: No peripheral on port 0x27 0x00 configured for node address 0x03 0x00 0x00 0x0
-Jan 10 19:37:51 raspberrypi2 swtbahn: libbidib: Received packet
-Jan 10 19:37:51 raspberrypi2 swtbahn: libbidib: CRC correct, split packet in messages
-Jan 10 19:37:51 raspberrypi2 swtbahn: libbidib: Received from: 0x00 0x00 0x00 0x00 seq: 96 type: MSG_BM_DYN_STATE (0xaa) action id: 0
-Jan 10 19:37:51 raspberrypi2 swtbahn: libbidib: Message bytes: 0x08 0x00 0x60 0xaa 0x18 0x06 0x00 0x01 0x00
-Jan 10 19:37:51 raspberrypi2 swtbahn: libbidib: Received packet
-Jan 10 19:37:51 raspberrypi2 swtbahn: libbidib: CRC correct, split packet in messages
-Jan 10 19:37:51 raspberrypi2 swtbahn: libbidib: Received from: 0x00 0x00 0x00 0x00 seq: 97 type: MSG_BM_DYN_STATE (0xaa) action id: 0
-Jan 10 19:37:51 raspberrypi2 swtbahn: libbidib: Message bytes: 0x08 0x00 0x61 0xaa 0x03 0x02 0x00 0x01 0x00
-Jan 10 19:37:51 raspberrypi2 swtbahn: libbidib: Received packet
-Jan 10 19:37:51 raspberrypi2 swtbahn: libbidib: CRC correct, split packet in messages
-Jan 10 19:37:51 raspberrypi2 swtbahn: libbidib: Received from: 0x00 0x00 0x00 0x00 seq: 98 type: MSG_BM_DYN_STATE (0xaa) action id: 0
-Jan 10 19:37:51 raspberrypi2 swtbahn: libbidib: Message bytes: 0x08 0x00 0x62 0xaa 0x29 0x05 0x00 0x01 0x00
-Jan 10 19:37:52 raspberrypi2 swtbahn: libbidib: Received packet
-Jan 10 19:37:52 raspberrypi2 swtbahn: libbidib: CRC correct, split packet in messages
-Jan 10 19:37:52 raspberrypi2 swtbahn: libbidib: Received from: 0x00 0x00 0x00 0x00 seq: 99 type: MSG_BOOST_DIAGNOSTIC (0xb2) action id: 0
-Jan 10 19:37:52 raspberrypi2 swtbahn: libbidib: Message bytes: 0x09 0x00 0x63 0xb2 0x00 0x43 0x01 0x96 0x02 0x12
-Jan 10 19:37:52 raspberrypi2 swtbahn: libbidib: Received packet
-Jan 10 19:37:52 raspberrypi2 swtbahn: libbidib: CRC correct, split packet in messages
-Jan 10 19:37:52 raspberrypi2 swtbahn: libbidib: Received from: 0x03 0x00 0x00 0x00 seq: 22 type: MSG_LC_STAT (0xc0) action id: 0
-Jan 10 19:37:52 raspberrypi2 swtbahn: libbidib: Message bytes: 0x07 0x03 0x00 0x16 0xc0 0x27 0x00 0x00
-Jan 10 19:37:52 raspberrypi2 swtbahn: libbidib: No peripheral on port 0x27 0x00 configured for node address 0x03 0x00 0x00 0x0
-Jan 10 19:37:52 raspberrypi2 swtbahn: libbidib: Received packet
-Jan 10 19:37:52 raspberrypi2 swtbahn: libbidib: CRC correct, split packet in messages
-Jan 10 19:37:52 raspberrypi2 swtbahn: libbidib: Received from: 0x00 0x00 0x00 0x00 seq: 100 type: MSG_BM_DYN_STATE (0xaa) action id: 0
-Jan 10 19:37:52 raspberrypi2 swtbahn: libbidib: Message bytes: 0x08 0x00 0x64 0xaa 0x18 0x06 0x00 0x01 0x00
-Jan 10 19:37:52 raspberrypi2 swtbahn: libbidib: Received packet
-Jan 10 19:37:52 raspberrypi2 swtbahn: libbidib: CRC correct, split packet in messages
-Jan 10 19:37:52 raspberrypi2 swtbahn: libbidib: Received from: 0x00 0x00 0x00 0x00 seq: 101 type: MSG_BM_DYN_STATE (0xaa) action id: 0
-Jan 10 19:37:52 raspberrypi2 swtbahn: libbidib: Message bytes: 0x08 0x00 0x65 0xaa 0x03 0x02 0x00 0x01 0x00
-Jan 10 19:37:52 raspberrypi2 swtbahn: libbidib: Received packet
-Jan 10 19:37:52 raspberrypi2 swtbahn: libbidib: CRC correct, split packet in messages
-Jan 10 19:37:52 raspberrypi2 swtbahn: libbidib: Received from: 0x00 0x00 0x00 0x00 seq: 102 type: MSG_BM_DYN_STATE (0xaa) action id: 0
-Jan 10 19:37:52 raspberrypi2 swtbahn: libbidib: Message bytes: 0x08 0x00 0x66 0xaa 0x29 0x05 0x00 0x01 0x00
-Jan 10 19:37:53 raspberrypi2 swtbahn: libbidib: Received packet
-Jan 10 19:37:53 raspberrypi2 swtbahn: libbidib: CRC correct, split packet in messages
-Jan 10 19:37:53 raspberrypi2 swtbahn: libbidib: Received from: 0x00 0x00 0x00 0x00 seq: 103 type: MSG_BM_DYN_STATE (0xaa) action id: 0
-Jan 10 19:37:53 raspberrypi2 swtbahn: libbidib: Message bytes: 0x08 0x00 0x67 0xaa 0x18 0x06 0x00 0x01 0x00
-Jan 10 19:37:53 raspberrypi2 swtbahn: libbidib: Received packet
-Jan 10 19:37:53 raspberrypi2 swtbahn: libbidib: CRC correct, split packet in messages
-Jan 10 19:37:53 raspberrypi2 swtbahn: libbidib: Received from: 0x00 0x00 0x00 0x00 seq: 104 type: MSG_BOOST_DIAGNOSTIC (0xb2) action id: 0
-Jan 10 19:37:53 raspberrypi2 swtbahn: libbidib: Message bytes: 0x09 0x00 0x68 0xb2 0x00 0x43 0x01 0x97 0x02 0x12
-Jan 10 19:37:53 raspberrypi2 swtbahn: libbidib: Received packet
-Jan 10 19:37:53 raspberrypi2 swtbahn: libbidib: CRC correct, split packet in messages
-Jan 10 19:37:53 raspberrypi2 swtbahn: libbidib: Received from: 0x03 0x00 0x00 0x00 seq: 23 type: MSG_LC_STAT (0xc0) action id: 0
-Jan 10 19:37:53 raspberrypi2 swtbahn: libbidib: Message bytes: 0x07 0x03 0x00 0x17 0xc0 0x27 0x00 0x01
-Jan 10 19:37:53 raspberrypi2 swtbahn: libbidib: No peripheral on port 0x27 0x00 configured for node address 0x03 0x00 0x00 0x0
-Jan 10 19:37:53 raspberrypi2 swtbahn: libbidib: Received packet
-Jan 10 19:37:53 raspberrypi2 swtbahn: libbidib: CRC correct, split packet in messages
-Jan 10 19:37:53 raspberrypi2 swtbahn: libbidib: Received from: 0x00 0x00 0x00 0x00 seq: 105 type: MSG_BM_DYN_STATE (0xaa) action id: 0
-Jan 10 19:37:53 raspberrypi2 swtbahn: libbidib: Message bytes: 0x08 0x00 0x69 0xaa 0x03 0x02 0x00 0x01 0x00
-Jan 10 19:37:53 raspberrypi2 swtbahn: libbidib: Received packet
-Jan 10 19:37:53 raspberrypi2 swtbahn: libbidib: CRC correct, split packet in messages
-Jan 10 19:37:53 raspberrypi2 swtbahn: libbidib: Received from: 0x00 0x00 0x00 0x00 seq: 106 type: MSG_BM_DYN_STATE (0xaa) action id: 0
-Jan 10 19:37:53 raspberrypi2 swtbahn: libbidib: Message bytes: 0x08 0x00 0x6a 0xaa 0x29 0x05 0x00 0x01 0x00
-Jan 10 19:37:54 raspberrypi2 swtbahn: libbidib: Received packet
-Jan 10 19:37:54 raspberrypi2 swtbahn: libbidib: CRC correct, split packet in messages
-Jan 10 19:37:54 raspberrypi2 swtbahn: libbidib: Received from: 0x00 0x00 0x00 0x00 seq: 107 type: MSG_BM_DYN_STATE (0xaa) action id: 0
-Jan 10 19:37:54 raspberrypi2 swtbahn: libbidib: Message bytes: 0x08 0x00 0x6b 0xaa 0x18 0x06 0x00 0x01 0x00
-Jan 10 19:37:54 raspberrypi2 swtbahn: libbidib: Received packet
-Jan 10 19:37:54 raspberrypi2 swtbahn: libbidib: CRC correct, split packet in messages
-Jan 10 19:37:54 raspberrypi2 swtbahn: libbidib: Received from: 0x03 0x00 0x00 0x00 seq: 24 type: MSG_LC_STAT (0xc0) action id: 0
-Jan 10 19:37:54 raspberrypi2 swtbahn: libbidib: Message bytes: 0x07 0x03 0x00 0x18 0xc0 0x27 0x00 0x00
-Jan 10 19:37:54 raspberrypi2 swtbahn: libbidib: No peripheral on port 0x27 0x00 configured for node address 0x03 0x00 0x00 0x0
-Jan 10 19:37:54 raspberrypi2 swtbahn: libbidib: Received packet
-Jan 10 19:37:54 raspberrypi2 swtbahn: libbidib: CRC correct, split packet in messages
-Jan 10 19:37:54 raspberrypi2 swtbahn: libbidib: Received from: 0x00 0x00 0x00 0x00 seq: 108 type: MSG_BOOST_DIAGNOSTIC (0xb2) action id: 0
-Jan 10 19:37:54 raspberrypi2 swtbahn: libbidib: Message bytes: 0x09 0x00 0x6c 0xb2 0x00 0x43 0x01 0x96 0x02 0x12
 ```
 
 # BiDiB Library Shutdown
 ```
 Jan 10 19:37:54 raspberrypi2 swtbahn: server: Request: Stop
+```
+Execute `bidib_stop()`
+```
 Jan 10 19:37:54 raspberrypi2 swtbahn: libbidib: Received packet
 Jan 10 19:37:54 raspberrypi2 swtbahn: libbidib: CRC correct, split packet in messages
 Jan 10 19:37:54 raspberrypi2 swtbahn: libbidib: Received from: 0x00 0x00 0x00 0x00 seq: 109 type: MSG_BM_DYN_STATE (0xaa) action id: 0
@@ -1228,6 +1059,9 @@ Jan 10 19:37:55 raspberrypi2 swtbahn: libbidib: Received packet
 Jan 10 19:37:55 raspberrypi2 swtbahn: libbidib: CRC correct, split packet in messages
 Jan 10 19:37:55 raspberrypi2 swtbahn: libbidib: Received from: 0x00 0x00 0x00 0x00 seq: 114 type: MSG_BOOST_DIAGNOSTIC (0xb2) action id: 0
 Jan 10 19:37:55 raspberrypi2 swtbahn: libbidib: Message bytes: 0x09 0x00 0x72 0xb2 0x00 0x43 0x01 0x96 0x02 0x12
+```
+1. `bidib_set_track_output_state_all(BIDIB_CS_SOFTSTOP)`
+```
 Jan 10 19:37:55 raspberrypi2 swtbahn: libbidib: Set all track outputs to state: 0x02 with action id: 54
 Jan 10 19:37:55 raspberrypi2 swtbahn: libbidib: Send to: 0x00 0x00 0x00 0x00 seq: 35 type: MSG_CS_SET_STATE (0x62) action id: 54
 Jan 10 19:37:55 raspberrypi2 swtbahn: libbidib: Message bytes: 0x04 0x00 0x23 0x62 0x02
@@ -1256,6 +1090,9 @@ Jan 10 19:37:56 raspberrypi2 swtbahn: libbidib: CRC correct, split packet in mes
 Jan 10 19:37:56 raspberrypi2 swtbahn: libbidib: Received from: 0x03 0x00 0x00 0x00 seq: 26 type: MSG_LC_STAT (0xc0) action id: 0
 Jan 10 19:37:56 raspberrypi2 swtbahn: libbidib: Message bytes: 0x07 0x03 0x00 0x1a 0xc0 0x27 0x00 0x00
 Jan 10 19:37:56 raspberrypi2 swtbahn: libbidib: No peripheral on port 0x27 0x00 configured for node address 0x03 0x00 0x00 0x0
+```
+2. `bidib_state_reset_train_params()`
+```
 Jan 10 19:37:56 raspberrypi2 swtbahn: libbidib: Send to: 0x00 0x00 0x00 0x00 seq: 36 type: MSG_CS_DRIVE (0x64) action id: 0
 Jan 10 19:37:56 raspberrypi2 swtbahn: libbidib: Message bytes: 0x0c 0x00 0x24 0x64 0x01 0x00 0x03 0x00 0x00 0x00 0x00 0x00 0x00
 Jan 10 19:37:56 raspberrypi2 swtbahn: libbidib: Used output buffer for 0x00 0x00 0x00 0x00 is 7 byte
@@ -1307,19 +1144,40 @@ Jan 10 19:37:56 raspberrypi2 swtbahn: libbidib: Received packet
 Jan 10 19:37:56 raspberrypi2 swtbahn: libbidib: CRC correct, split packet in messages
 Jan 10 19:37:56 raspberrypi2 swtbahn: libbidib: Received from: 0x00 0x00 0x00 0x00 seq: 124 type: MSG_BOOST_DIAGNOSTIC (0xb2) action id: 0
 Jan 10 19:37:56 raspberrypi2 swtbahn: libbidib: Message bytes: 0x09 0x00 0x7c 0xb2 0x00 0x43 0x01 0x97 0x02 0x12
+```
+3. `bidib_set_track_output_state_all(BIDIB_CS_OFF)`
+```
 Jan 10 19:37:56 raspberrypi2 swtbahn: libbidib: Set all track outputs to state: 0x00 with action id: 55
 Jan 10 19:37:56 raspberrypi2 swtbahn: libbidib: Send to: 0x00 0x00 0x00 0x00 seq: 41 type: MSG_CS_SET_STATE (0x62) action id: 55
 Jan 10 19:37:56 raspberrypi2 swtbahn: libbidib: Message bytes: 0x04 0x00 0x29 0x62 0x00
 Jan 10 19:37:56 raspberrypi2 swtbahn: libbidib: Used output buffer for 0x00 0x00 0x00 0x00 is 5 byte
 Jan 10 19:37:56 raspberrypi2 swtbahn: libbidib: Cache flushed
+```
+4. `bidib_serial_port_close()`
+```
 Jan 10 19:37:56 raspberrypi2 swtbahn: libbidib: Serial port closed
+```
+5. `bidib_node_state_table_free()`
+```
 Jan 10 19:37:56 raspberrypi2 swtbahn: libbidib: Node state table reset
 Jan 10 19:37:56 raspberrypi2 swtbahn: libbidib: Node state table freed
+```
+6. `bidib_uplink_queue_free()`
+```
 Jan 10 19:37:56 raspberrypi2 swtbahn: libbidib: Message queue reset
 Jan 10 19:37:56 raspberrypi2 swtbahn: libbidib: Message queue freed
+```
+7. `bidib_uplink_error_queue_free()`
+```
 Jan 10 19:37:56 raspberrypi2 swtbahn: libbidib: Error message queue reset
 Jan 10 19:37:56 raspberrypi2 swtbahn: libbidib: Error message queue freed
+```
+8. `bidib_uplink_intern_queue_free()`
+```
 Jan 10 19:37:56 raspberrypi2 swtbahn: libbidib: Intern message queue reset
 Jan 10 19:37:56 raspberrypi2 swtbahn: libbidib: Intern message queue freed
+```
+Finally, the BiDiB library stops
+```
 Jan 10 19:37:56 raspberrypi2 swtbahn: libbidib: libbidib stopped
 ```
