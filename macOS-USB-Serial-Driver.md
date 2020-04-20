@@ -3,8 +3,8 @@ If the GBMboost Master does not appear as a serial device when connected to a ma
 ```xml
 <plist>
   <dict>
-  <dict>
-    <key>USB-IF OpenDCC GBMBoost V1.0</key>
+    <dict>
+      <key>USB-IF OpenDCC GBMBoost V1.0</key>
       <dict>
         <key>CFBundleIdentifier</key>
         <string>com.apple.driver.AppleUSBFTDI</string>
