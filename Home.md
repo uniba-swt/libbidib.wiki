@@ -7,3 +7,5 @@
 [Deciphering Low-Level BiDiB Messages](deciphering-low-level-bidib-messages)
 
 [Git Commands](git-commands)
+
+[macOS USB Serial Driver](macos-usb-serial-driver)
