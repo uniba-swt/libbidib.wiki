@@ -11,6 +11,8 @@ When an item on a track stops drawing power, e.g., removal of the item, bad cont
 
 The occupancy of multiple tracks can be reported by an `MSG_BM_MULTIPLE` feedback with a corresponding acknowledgement with `MSG_BM_MIRROR_MULTIPLE`.
 
+The reliability of a booster to report track occupancy may be affected by a short circuit or system reset, is reported by an `MSG_BM_CONFIDENCE` feedback.
+
 # GPIO Inputs
 GPIO ports on the OneControl can be configured to be inputs. On the SWTbahn Standard platform, GPIO port 39 (`0x27`) on OneControl2 is configured as an active-high input to receive the lantern clock synchronisation signal from OneControl1. Every time the input changes from high to low, OneControl2 sends an `MSG_LC_STAT` feedback to the host computer. When the clock synchronisation wire is disconnected from port 39, no feedback is received.
 
