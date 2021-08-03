@@ -7,9 +7,9 @@ Electrical short circuits, e.g., by trains driving through points in the wrong p
 # Track Occupation
 When an item is placed on a track, the track's occupancy is only sensed when the item draws power from the track. The booster sends an `MSG_BM_OCC` feedback with the track's address to the host computer. The host computer acknowledges the feedback by sending `MSG_BM_MIRROR_OCC` with the track's address.
 
-When an item on a track stops drawing power, e.g., removal of the item, bad contact, or derailment, the booster sends an `MSG_BM_FREE` feedback with the track's address to the host computer. The host computer acknowledges the feedback by sending `MSG_BM_MIRROR_OCC` with the track's address.
+When an item on a track stops drawing power, e.g., removal of the item, bad contact, or derailment, the booster sends an `MSG_BM_FREE` feedback with the track's address to the host computer. The host computer acknowledges the feedback by sending `MSG_BM_MIRROR_FREE` with the track's address.
 
-`MSG_BM_MULTIPLE`
+The occupancy of multiple tracks can be reported by an `MSG_BM_MULTIPLE` feedback with a corresponding acknowledgement with `MSG_BM_MIRROR_MULTIPLE`.
 
 # GPIO Inputs
 GPIO ports on the OneControl can be configured to be inputs. On the SWTbahn Standard platform, GPIO port 39 (`0x27`) on OneControl2 is configured as an active-high input to receive the lantern clock synchronisation signal from OneControl1. Every time the input changes from high to low, OneControl2 sends an `MSG_LC_STAT` feedback to the host computer. When the clock synchronisation wire is disconnected from port 39, no feedback is received.
