@@ -40,14 +40,14 @@ As soon as a DCC item occupies the same track output as an analog item, the anal
       |               |                 | Free
       |               *--Place--------->| Occupied (Address: null)  \ Mutually exclusive
       *--Place--------+---------------->| Occupied (Address: 0x01)  / states
-      |               |<--------Remove--* Occupied (Address: 0x01)
-      |<--------------+---------Remove--* Free
+      |               +--Remove-------->| Occupied (Address: 0x01)
+      *--Remove-------+---------------->| Free
       |               |                 |
       |               |                 |
       |               |                 |
       |               *--Place--------->| Occupied (Address: null)
       *--Place--------+---------------->| Occupied (Address: 0x01)
-      |<--------------+---------Remove--* Occupied (Address: null)
-      |               |<--------Remove--* Free
+      *--Remove-------+---------------->| Occupied (Address: null)
+      |               *--Remove-------->| Free
       |               |                 |
 ```
