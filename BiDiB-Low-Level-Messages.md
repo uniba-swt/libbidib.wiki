@@ -5,8 +5,10 @@ A GBMboost Master/Slave sends an `MSG_BOOST_DIAGNOSTIC` feedback with its curren
 Electrical short circuits, e.g., by trains driving through points in the wrong position, misalignment of train wheels on a track, or debris across the tracks, are reported by boosters with an `MSG_BOOST_STAT` feedback with value `BIDIB_BST_STATE_SHORT`.
 
 # Track Occupation
-`MSG_BM_OCC`
-`MSG_BM_FREE`
+When an item is placed on a track, the track's occupancy is only sensed when the item draws power from the track. The booster sends an `MSG_BM_OCC` feedback with the track's address to the host computer. The host computer acknowledges the feedback by sending `MSG_BM_MIRROR_OCC` with the track's address.
+
+When an item on a track stops drawing power, e.g., removal of the item, bad contact, or derailment, the booster sends an `MSG_BM_FREE` feedback with the track's address to the host computer. The host computer acknowledges the feedback by sending `MSG_BM_MIRROR_OCC` with the track's address.
+
 `MSG_BM_MULTIPLE`
 
 # GPIO Inputs
