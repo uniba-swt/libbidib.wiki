@@ -13,6 +13,11 @@ Disable the ability to push changes to a remote Git repository. Useful when you 
 ```git remote set-url --push origin no_push```
 
 
+# Clone a Specific Branch
+
+```git clone --branch <branchname> <remote-repo-url>```
+
+
 # Prune Non-Existent Branches
 
 Delete remote branches that no longer exist   
