@@ -1,5 +1,9 @@
 The GBM16T boards can detect whether their track outputs are being occupied by a DCC item (e.g., a digital locomotive) or by an analog item (e.g., a wagon or hand). When multiple DCC items are on the same track output, the connected GBM16T board will recognise and report them to the GBMboost Master. 
 
+# Limitation: Delayed Address Detection of DCC Items
+
+When a DCC item is placed onto a track output, the GBM16T boards report that the track output has become occupancy ...
+
 
 # Limitation: Delayed Detection of Removed DCC Items 
 
@@ -11,7 +15,7 @@ By design, the GBM16T boards will wait about 1 second to report the removal of a
 ```
    ##  ___      ##  ___
   _\/__|_|_    _\/__|_|_
- (=DCC_A__|   (=DCC_B__|
+ ( DCC_A  |   ( DCC_B  |
  //o--=OOO-   //o--=OOO-
 ================== ==================
   Track output X     Track output Y
