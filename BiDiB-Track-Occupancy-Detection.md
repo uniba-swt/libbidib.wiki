@@ -5,11 +5,12 @@ The GBM16T boards can detect whether their track outputs are being occupied by a
 After a DCC item has been placed across a GBM16T board's track output, the GBM16T board will report that the track output has become occupied and, shortly after, will report the item's DCC address if it exists. Delays in the (occupancy and address) reports can hinder the performance of automated train control, e.g., the stopping of trains when they reach their destinations, or the recognition of unsafe train movements.
 
 Through experimentation using BiDiB Wizard, the following time delays in address detection have been observed for a train:
-* Time 0: Front wheels of the train enters a track segment (i.e., a track output)
-* Time : Track occupancy is reported
-* Time : Train's DCC address is reported
+* Time 0.000s: Front wheels of the train enters a track segment (i.e., a track output)
+* Time 0.075s: Track occupancy is reported
+* Time 0.333s: Train's DCC address is reported
+* Time 0.500s: Train's orientation is reported
 
-Depending on the speed of the train, the distance travelled until its DCC address has been reported can be substantial. At a DCC speed step of 50, the distance travelled can be up to  ... .
+The reporting delay seems to be affected by the round-robin communication schedule used by the boards, because delays in the range of 0.183s to 1.575s have been observed. Depending on the reporting delay and the speed of the train, the distance travelled until the train's DCC address has been reported can be substantial. For example, at a DCC speed step of 50, the distance travelled can be up to 18cm.
 
 # Limitation: Delayed Detection of Removed DCC Items 
 
