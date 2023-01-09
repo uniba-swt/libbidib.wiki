@@ -12,6 +12,8 @@ Through experimentation using BiDiB Wizard, the following time delays in address
 
 The reporting delay seems to be affected by the round-robin communication schedule used by the boards, because delays in the range of 0.183s to 1.575s have been observed. Depending on the reporting delay and the speed of the train, the distance travelled until the train's DCC address has been reported can be substantial. For example, at a DCC speed step of 50, the distance travelled can be up to 18cm.
 
+There does not appear to be a way to increase the frequency at which the train broadcasts its address, or to decrease the time it takes for a DCC address to be reliably detected and reported by a GBM16T board.
+
 # Limitation: Delayed Detection of Removed DCC Items 
 
 By design, the GBM16T boards will wait about 1 second to report the removal of a DCC item from a track output. This delay filters out intermittent disconnections between DCC items and the track outputs, thereby reducing the potential amount of BiDiB messages.
