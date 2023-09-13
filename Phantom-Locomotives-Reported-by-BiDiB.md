@@ -1,7 +1,7 @@
 Locomotives not physically on the tracks are sometimes reported by the GBM16T boards as being detected, e.g., by `MSG_BM_ADDRESS` and `MSG_BM_SPEED`. Such phantom locomotives only appear when a BiDiB board is triggered to report changes in track occupancy, i.e., when a real locomotive physical enters or exits a track segment. The phantom locomotives are always reported on the same track segments that a real locomotive has physically driven over.
 
 The problem appears as a caching behaviour that seems to originate from the GBM16Ts. Somehow, when a GBM16T is relaying a locomotive ID from a track segment, the GBM16T randomly appends one or more other locomotive IDs from previous commands.
-Thus, as soon as a command has been sent to a locomotive ID, it becomes a potential phantom locomotive. Moreover, when another locomotive is physically on the railway platform and has been command to stop (set speed to zero), it can still be reported as being on another track segment from time to time!
+Thus, as soon as a command has been sent to a locomotive ID, it becomes a potential phantom locomotive. Moreover, when another locomotive is physically on the railway platform and has been command to stop (speed set to zero), it can still be reported as being on another track segment from time to time!
 
 The problem can be replicated using BiDiB Wizard:
 * Place a locomotive on a railway platform
