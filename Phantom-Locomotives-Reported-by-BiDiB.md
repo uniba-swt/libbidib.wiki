@@ -14,4 +14,4 @@ The problem can be replicated using BiDiB Wizard:
 * Observe the low-level BiDiB messages for occurrences of your phantom locomotive over a period of at least 30 minutes
 
 ### Workaround
-Phantom locomotives appear to stop appearing when the speed reporting feature of the decoders is disabled.
+Phantom locomotives seem to stop appearing when the speed reporting feature of the decoders is disabled.
