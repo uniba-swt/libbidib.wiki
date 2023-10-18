@@ -2,6 +2,8 @@
 
 [BiDiB Track Occupancy Detection](bidib-track-occupancy-detection)
 
+[Phantom Locomotives Reported by BiDiB](phantom-locomotives-reported-by-bidib)
+
 [BiDiB Low-Level Log Example](bidib-low-level-log-example)
 
 [BiDiB Low-Level Messages](bidib-low-level-messages)
