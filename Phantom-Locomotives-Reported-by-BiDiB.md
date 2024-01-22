@@ -13,5 +13,8 @@ The problem can be replicated using BiDiB Wizard:
 * With your locomotive still driving, use the locomotive controller to set the speed of a locomotive that is **not** on the railway platform
 * Observe the low-level BiDiB messages for occurrences of your phantom locomotive over a period of at least 30 minutes
 
-### Workaround
-Phantom locomotives seem to stop appearing when the speed reporting feature of the decoders is disabled.
+### Workarounds
+* Disable the speed reporting feature (Kanal 2 (CH2) für Daten ein) of the decoders
+* Have decoders with up-to-date firmware
+
+For example, phantom trains were being reported by D&H DH18A 1st generation decoders, but 2nd generation decoders with firmware 3.13 did not.
