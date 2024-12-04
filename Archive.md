@@ -4,6 +4,19 @@ This wiki page serves to document some refactored/removed code that, while not u
 ## Byte-per-byte Flush
 Flushing the send buffer byte-per-byte (`bidib_transmission_send.c`):
 ```
+
+static void bidib_send_byte(uint8_t b) {
+	if ((b == BIDIB_PKT_MAGIC) || (b == BIDIB_PKT_ESCAPE)) {
+		write_byte(BIDIB_PKT_ESCAPE);
+		b = b ^ (uint8_t) 0x20;
+	}
+	write_byte(b);
+}
+
+static void bidib_send_delimiter(void) {
+	write_byte(BIDIB_PKT_MAGIC);
+}
+
 static void bidib_flush_impl(void) {
 	if (buffer_index > 0) {
 		uint8_t crc = 0;
