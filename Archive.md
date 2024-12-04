@@ -3,7 +3,7 @@ This wiki page serves to document some refactored/removed code that, while not u
 
 ## Byte-per-byte Flush
 Flushing the send buffer byte-per-byte (`bidib_transmission_send.c`):
-```
+```c
 
 static void bidib_send_byte(uint8_t b) {
 	if ((b == BIDIB_PKT_MAGIC) || (b == BIDIB_PKT_ESCAPE)) {
